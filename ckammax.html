@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наши чаты 5 "В"</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #00f5a0, #00d9f5, #845ec2);
+      background-size: 300% 300%;
+      animation: gradientMove 10s infinite alternate ease-in-out;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 40px;
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      margin: 50px auto;
+      width: 90%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      padding: 35px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .section:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 45px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section img {
+      width: 150px;
+      height: auto;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .section img:hover {
+      transform: scale(1.08);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 14px 28px;
+      font-size: 1.2em;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00f5a0, #00d9f5, #845ec2);
+      background-size: 200% 200%;
+      animation: moveBg 4s linear infinite;
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @keyframes moveBg {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 35px rgba(255,255,255,0.7);
+    }
+
+    /* Модальное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.5s ease;
+      z-index: 100;
+    }
+
+    .modal-content {
+      background: rgba(255,255,255,0.15);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.5);
+      font-size: 1.3em;
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9em;
+      opacity: 0.85;
+      padding-bottom: 30px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <h1>Наши чаты</h1>
+
+  <!-- Блок Макса -->
+  <div class="section">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Max_logo_2025.png" alt="Max Logo">
+    <p><b>Max</b> — основной чат нашего класса ✨</p>
+    <a href="https://max.ru/:chat-list?mt_click_id=mt-t1vskr9-1762350468-2161093638#Intent;scheme=max;package=ru.oneme.app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dru.oneme.app%26referrer%3Dmt_deeplink%253Dmax%25253A%25252F%25252Fmax.ru%25252F%25253Achat-list%2526mt_click_id%253Dmt-t1vskr9-1762350468-2161093638;S.market_referrer=;end"
+       class="btn">Открыть чат Max</a>
+  </div>
+
+  <!-- Блок WhatsApp -->
+  <div class="section">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/WhatsApp_logo.svg/400px-WhatsApp_logo.svg.png" alt="WhatsApp">
+    <p><b>WhatsApp</b></p>
+    <a href="#" class="btn" onclick="openModal()">Чат удалён 🚫</a>
+  </div>
+
+  <!-- Блок Дневник.ру -->
+  <h1 style="margin-top: 80px;">Дневник</h1>
+  <div class="section">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Logo_of_the_company_Dnevnik.ru.png" alt="Дневник.ру">
+    <p>Официальный сайт для расписания и оценок 📘</p>
+    <a href="https://dnevnik.ru/r/saratov/userfeed" target="_blank" class="btn">Перейти в Дневник.ру</a>
+  </div>
+
+  <footer>© 2025 | 5 "В" Класс — Наши чаты 💫</footer>
+
+  <!-- Модальное окно -->
+  <div id="deletedModal" class="modal" onclick="closeModal()">
+    <div class="modal-content">
+      🚫 Чат WhatsApp удалён<br>
+      <small>(нажмите в любом месте, чтобы закрыть)</small>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("deletedModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("deletedModal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
